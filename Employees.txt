@@ -1,0 +1,95 @@
+  
+ Design a database schema to store employee information using appropriate DDL commands (CREATE, ALTER, DROP)
+Create a table named "Employees" with the following columns: EmployeeID (primary key), Name, Department, Salary
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > create table employees
+                                          -> (emp_id int primary key,
+                                          -> emp_name varchar(50),
+                                          -> emp_department varchar(39),
+                                          -> emp_salary decimal(50.00));
+Query OK, 0 rows affected (0.0533 sec)
+ MySQL  localhost:33060+ ssl  my_data  SQL > desc employees;
++----------------+---------------+------+-----+---------+-------+
+| Field          | Type          | Null | Key | Default | Extra |
++----------------+---------------+------+-----+---------+-------+
+| emp_id         | int           | NO   | PRI | NULL    |       |
+| emp_name       | varchar(50)   | YES  |     | NULL    |       |
+| emp_department | varchar(39)   | YES  |     | NULL    |       |
+| emp_salary     | decimal(50,0) | YES  |     | NULL    |       |
+
+
+Insert at least 5 rows of sample data into the "Employees" table using DML commands (INSERT)
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > insert into employees values
+                                          -> (1,'Raju','Sales',40000.00),
+                                          -> (2,'Mahi','IT',37000.00),
+                                          -> (3,'Shiva','Testing',45000.00),
+                                          -> (4,'Veeru','HR',59000.00),
+                                          -> (5,'Thiru','Sruthi',40000.00);
+Query OK, 5 rows affected (0.0160 sec)
+
+Records: 5  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employees;
++--------+----------+----------------+------------+
+| emp_id | emp_name | emp_department | emp_salary |
++--------+----------+----------------+------------+
+|      1 | Raju     | Sales          |      40000 |
+|      2 | Mahi     | IT             |      37000 |
+|      3 | Shiva    | Testing        |      45000 |
+|      4 | Veeru    | HR             |      59000 |
+|      5 | Thiru    | Sruthi         |      40000 |
++--------+----------+----------------+------------+
+
+Update the salary of a specific employee using the UPDATE command
+
+   MySQL  localhost:33060+ ssl  my_data  SQL > update employees
+                                          -> set emp_salary = 40000.00
+                                          -> where emp_id=2;
+Query OK, 1 row affected (0.0522 sec)
+
+Rows matched: 1  Changed: 1  Warnings: 0
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employees;
++--------+----------+----------------+------------+
+| emp_id | emp_name | emp_department | emp_salary |
++--------+----------+----------------+------------+
+|      1 | Raju     | Sales          |      40000 |
+|      2 | Mahi     | IT             |      40000 |
+|      3 | Shiva    | Testing        |      45000 |
+|      4 | Veeru    | HR             |      59000 |
+|      5 | Thiru    | Sruthi         |      40000 |
+
+
+Delete an employee record using the DELETE command
+
+    MySQL  localhost:33060+ ssl  my_data  SQL > delete from employees
+                                          -> where emp_id = 5;
+Query OK, 1 row affected (0.0605 sec)
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employees;
++--------+----------+----------------+------------+
+| emp_id | emp_name | emp_department | emp_salary |
++--------+----------+----------------+------------+
+|      1 | Raju     | Sales          |      40000 |
+|      2 | Mahi     | IT             |      40000 |
+|      3 | Shiva    | Testing        |      45000 |
+|      4 | Veeru    | HR             |      59000 |
++--------+----------+----------------+------------+
+
+Use the SELECT command to retrieve specific data from the "Employees" table, such as all employees in a particular department or all employees with a salary above a certain threshold
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employees
+                                          -> where emp_department='IT';
++--------+----------+----------------+------------+
+| emp_id | emp_name | emp_department | emp_salary |
++--------+----------+----------------+------------+
+|      2 | Mahi     | IT             |      40000 |
++--------+----------+----------------+------------+
+
+
+
+
+
+         
+       
+         
